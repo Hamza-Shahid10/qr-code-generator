@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+--font: 'Inter', 'sans-serif';
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+body {
+font-family: var(--font);
+}
+
+/* MAIN CONTAINER */
+#mainContainer {
+min-height: 100vh;
+width: 100%;
+background-image: url('./assets/qrBg.jpg');
+background-size: cover;
+background-position: center;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+}
+
+#mainContainer.opacity {
+opacity: 0.4;
+}
+
+/* LAYOUT */
+.sidebar, .homeContainer {
+width: 50%;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+/* SIDEBAR */
+.sidebar img {
+width: 80px;
+margin: 0 15px;
+}
+
+.sidebar .textContainer h1,
+.sidebar .textContainer p {
+margin-bottom: 5px;
+}
+
+/* HOME BOX */
+.home {
+width: 100%;
+max-width: 400px;
+background-color: #fff;
+box-shadow: 0 5px 10px black;
+border-radius: 8px;
+padding: 20px;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+.home h2 {
+text-align: center;
+}
+
+/* INPUT */
+#qrInput {
+width: 100%;
+border-radius: 5px;
+border: 1px solid black;
+margin: 15px 0 20px;
+padding: 10px;
+font-size: 16px;
+}
+
+/* BUTTONS */
+#generateBtn,
+#downloadBtn,
+#closeBtn {
+height: 40px;
+width: 100%;
+background-color: black;
+color: white;
+border: none;
+border-radius: 5px;
+font-size: 16px;
+cursor: pointer;
+transition: transform 0.3s;
+margin: 5px 0;
+}
+
+#generateBtn:hover,
+#downloadBtn:hover,
+#closeBtn:hover {
+transform: scale(1.03);
+}
+
+/* POPUP */
+#qrPopup {
+height: auto;
+width: 90%;
+max-width: 320px;
+background-color: black;
+position: fixed;
+bottom: 10%;
+left: 50%;
+transform: translateX(-50%) scale(0);
+border-radius: 10px;
+box-shadow: 0 5px 10px #212121;
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 20px;
+opacity: 0;
+transition: all 0.4s ease;
+}
+
+#qrPopup.show {
+transform: translateX(-50%) scale(1);
+opacity: 1;
+bottom: 25%;
+}
+
+#qrImg {
+width: 80%;
+border: 6px solid white;
+border-radius: 5px;
+margin: 15px 0;
+}
+
+#qrPopup h2 {
+color: white;
+text-align: center;
+}
+
+#downloadBtn {
+background-color: #fff;
+color: black;
+}
+
+#closeBtn {
+border: 1px solid white;
+background: transparent;
+}
+
+/* ========================= */
+/* RESPONSIVE BREAKPOINTS */
+/* ========================= */
+
+/* TABLET */
+@media (max-width: 1024px) {
+.sidebar, .homeContainer {
+width: 100%;
+flex-direction: column;
+text-align: center;
+}
+
+
+.sidebar img {
+    width: 70px;
+    margin-bottom: 10px;
+}
+
+
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+#mainContainer {
+flex-direction: column;
+padding: 15px;
+}
+
+.home {
+    padding: 15px;
+}
+
+#qrInput {
+    font-size: 14px;
+    padding: 8px;
+}
+
+#generateBtn, 
+#downloadBtn, 
+#closeBtn {
+    font-size: 14px;
+    height: 38px;
+}
+
+#qrPopup {
+    width: 95%;
+}
+}
+
